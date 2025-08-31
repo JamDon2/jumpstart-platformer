@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3 uid="uid://q3wh6cfi4na7"]
+
+[ext_resource type="Script" uid="uid://365q3aj77a60" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://c5acfu6j1sq8x" path="res://assets/player.png" id="2_tuyoq"]
+[ext_resource type="Script" uid="uid://brc4pbmqtcju" path="res://scripts/camera.gd" id="3_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://co41l8al3gnqt" path="res://assets/sounds/jump.wav" id="4_dqkch"]
+[ext_resource type="AudioStream" uid="uid://c6mixmkhdpl1f" path="res://assets/sounds/air_jump.wav" id="5_qlg0r"]
+[ext_resource type="AudioStream" uid="uid://csxgyfxtvcgps" path="res://assets/sounds/land.wav" id="6_tuyoq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(30, 30)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_g2els")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(4.76837e-07, 4.76837e-07)
+scale = Vector2(0.9375, 0.9375)
+texture = ExtResource("2_tuyoq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_g2els")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+script = ExtResource("3_qhqgy")
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_dqkch")
+
+[node name="AirJumpSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_qlg0r")
+
+[node name="LandSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_tuyoq")
